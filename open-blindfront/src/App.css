@@ -1,0 +1,1636 @@
+/* =========================================================
+   CONTENEDOR GENERAL (CENTRAR TELÉFONO)
+   ========================================================= */
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0d17;
+}
+
+/* =========================================================
+   MARCO TIPO TELÉFONO
+   ========================================================= */
+
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  max-height: 100vh;
+
+  background: var(--bg-main);
+  border-radius: 36px;
+
+  box-shadow:
+    0 0 0 10px #0b0b0b9e,
+    0 25px 60px rgba(0, 0, 0, 0.6);
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Adaptación a móvil real */
+@media (max-width: 420px) {
+  .phone-frame {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* =========================================================
+   HEADER FINAL (BONITO)
+   ========================================================= */
+
+.app-header {
+  height: 64px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  z-index: 5;
+
+  background: linear-gradient(
+    180deg,
+    #e4dae9,
+    #9882a4
+  );
+
+  color: #78088c;
+  font-size: 18px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+}
+
+.header-icon {
+  font-size: 20px;
+  color: #8d29a3;
+}
+
+/* Botón hamburguesa */
+.hamburger {
+  position: absolute;
+  left: 16px;
+
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.hamburger:active {
+  transform: scale(0.95);
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+   ========================================================= */
+
+.app-main {
+  flex: 1;
+  padding: 24px 16px 120px;
+  overflow-y: auto;
+
+  background: radial-gradient(
+    circle at top,
+    #8b44b5,
+    #b3b5bc 60%
+  );
+}
+
+/* =========================================================
+   HOME (INICIO)
+   ========================================================= */
+
+.home {
+  text-align: center;
+  color: white;
+}
+
+.home h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.home p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Botón grande de voz */
+.voice-button {
+  margin-top: 28px;
+  padding: 22px;
+  width: 100%;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  border-radius: 22px;
+  border: none;
+
+  background: var(--card-blue);
+  color: var(--text-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.voice-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   DASHBOARD / CARDS (para otros módulos)
+   ========================================================= */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 28px 20px;
+  min-height: 100px;
+
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   MENÚ HAMBURGUESA
+   ========================================================= */
+
+.menu-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 20;
+}
+
+.side-menu {
+  width: 260px;
+  height: 100%;
+  background: #b689ca77;
+
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Botones con colores pastel */
+.side-menu button {
+  padding: 16px;
+  font-size: 18px;
+  text-align: left;
+
+  border-radius: 16px;
+  border: none;
+
+  font-weight: 600;
+  color: var(--text-dark);
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.side-menu button:nth-child(1) {
+  background: var(--card-green);   /* Perfil */
+}
+
+.side-menu button:nth-child(2) {
+  background: var(--card-yellow);  /* Favoritos */
+}
+
+.side-menu button:nth-child(3) {
+  background: var(--card-blue);    /* Rutas */
+}
+
+.side-menu button:nth-child(4) {
+  background: var(--card-purple);  /* Credencial */
+}
+
+.side-menu button:nth-child(5) {
+  background: var(--card-blue);    /* Ajustes */
+}
+
+.side-menu button:nth-child(6) {
+  background: var(--card-pink);    /* Emergencia */
+}
+.side-menu button:nth-child(7) {
+  background: var(--card-pink);    /* Localization */
+}
+
+
+.side-menu button:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   BOTTOM NAVBAR
+   ========================================================= */
+
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  padding: 14px;
+
+  display: flex;
+  justify-content: space-around;
+
+  background: #a07eafb2;
+  z-index: 4;
+}
+
+.bottom-nav a {
+  font-size: 26px;
+  color: #8d29a3;
+  text-decoration: none;
+}
+
+.bottom-nav a.active {
+  color: #8d29a3;
+  transform: scale(1.15);
+}
+
+/* =========================================================
+   ACCESIBILIDAD Y UX
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+* {
+  transition: background-color 0.2s ease,
+              transform 0.15s ease;
+}
+/* ===== PERFIL ===== */
+
+.profile-container {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 340px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.profile-title {
+  color: #8a2be2;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.profile-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a2ee6;
+  margin-bottom: 12px;
+}
+
+.profile-input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 2px solid #c9a7ff;
+  font-size: 16px;
+  outline: none;
+}
+
+.profile-input:focus {
+  border-color: #8a2be2;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 14px;
+  background: #4ade80;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 14px;
+  background: #e5e7eb;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* ===== THEMING GLOBAL ===== */
+/* =========================================================
+   MODO CLARO / OSCURO (SOLO VARIABLES)
+   ========================================================= */
+
+/* CLARO (por defecto) */
+:root {
+  --bg-settings: #eef0f6;
+  --bg-settings-card: #ffffff;
+  --text-settings: #1b1b1b;
+}
+
+/* OSCURO */
+[data-theme="dark"] {
+  --bg-settings: #121428;
+  --bg-settings-card: #1e1b2e;
+  --text-settings: #f8fafc;
+}
+/* =========================================================
+   AJUSTES / PREFERENCIAS (LIMPIO Y BONITO)
+   ========================================================= */
+
+
+.pref-card {
+  background: var(--bg-settings-card);
+  color: var(--text-settings);
+
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.pref-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.pref-card select,
+.pref-card input[type="range"] {
+  width: 100%;
+}
+
+/* Toggle simple */
+.pref-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* =========================================================
+   BOTONES – NIVEL DE DETALLE (AJUSTES)
+   ========================================================= */
+
+.detail-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.detail-options button {
+  flex: 1;
+  padding: 10px 12px;
+
+  border-radius: 10px;
+  border: 2px solid var(--card-purple);
+
+  background: transparent;
+  color: var(--text-settings);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* Botón activo */
+.detail-options button.active {
+  background: var(--card-purple);
+  color: #1b1b1b;
+  border-color: var(--card-purple);
+}
+
+/* Accesibilidad */
+.detail-options button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Efecto táctil */
+.detail-options button:active {
+  transform: scale(0.96);
+}
+/* =========================================================
+   BOTÓN RESTAURAR POR DEFECTO
+   ========================================================= */
+
+.reset-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  border-radius: 14px;
+  border: none;
+
+  background: #cb8ed4ab;        /* naranja suave accesible */
+  color: #3f1d0b;
+
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto táctil */
+.reset-btn:active {
+  transform: scale(0.97);
+}
+
+/* Accesibilidad */
+.reset-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+/* ===============================
+   LUGARES FAVORITOS
+================================ */
+
+.places-container {
+  padding: 16px;
+}
+
+.places-title {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.add-place-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--card-yellow);
+  color: #000000;
+}
+
+.places-input,
+.places-textarea {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: var(--bg-card);
+}
+
+.place-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.place-types button {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  background: #16161764;
+  color: rgb(0, 0, 0);
+}
+
+.place-types button.active {
+  background: var(--card-yellow);
+  color: #1b1b1b;
+}
+
+.place-card {
+  margin-top: 16px;
+  padding: 16px;
+
+  background: #58616e9d;       /* fondo real */
+  color: #020202;
+
+  border-radius: 20px;
+  border: 3px solid #8b3daa; /* borde amarillo */
+}
+
+
+.place-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+/* ===== CAMPOS DE TEXTO VISIBLES ===== */
+
+.places-input,
+.places-textarea {
+  background: #6d757fb2;        /* fondo oscuro visible */
+  color: #000000;
+
+  border-radius: 14px;
+  border: 2px solid #475569;
+
+  padding: 14px;
+  font-size: 16px;
+}
+
+.places-input::placeholder,
+.places-textarea::placeholder {
+  color: #cbd5e1;
+}
+
+.places-input:focus,
+.places-textarea:focus {
+  outline: none;
+  border-color: #961de1;      /* amarillo accesible */
+}
+/* ===== BOTONES DE ACCIÓN EN TARJETA ===== */
+
+.place-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #3b82f6; /* azul */
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+
+  font-size: 18px;
+}
+
+.btn-delete {
+  flex: 1;
+  background: #ef4444; /* rojo */
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+
+  font-size: 18px;
+}/* ===== ESTADO VACÍO ===== */
+
+.places-empty {
+  margin-top: 20px;
+  padding: 40px 20px;
+
+  background: #363753;
+  color: #000000;
+
+  border-radius: 20px;
+  text-align: center;
+
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.places-empty::before {
+  content: "📍";
+  display: block;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+
+/* ===============================
+   EMERGENCIA
+================================ */
+
+.emergency-container {
+  padding: 16px;
+}
+
+/* Tarjeta 911 */
+.emergency-911 {
+  background: #dc2626;
+  color: white;
+
+  padding: 24px;
+  border-radius: 22px;
+
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+
+  margin-bottom: 16px;
+}
+
+/* Botón agregar */
+.add-emergency-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: none;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  background: var(--card-yellow);
+  color: #0e0d0d;
+
+  margin-bottom: 16px;
+}
+
+/* Tarjeta contacto */
+.emergency-card {
+  background: #39475a;
+  color: white;
+
+  border-radius: 20px;
+  border: 3px solid #9f2ac0;
+
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* Acciones */
+.emergency-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-call {
+  flex: 1;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.btn-delete {
+  flex: 1;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Estado vacío */
+.emergency-empty {
+  background: #334155;
+  color: #cbd5e1;
+
+  padding: 32px;
+  border-radius: 20px;
+  text-align: center;
+}
+/* ===============================
+   FORMULARIO EMERGENCIA
+================================ */
+
+.emergency-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.emergency-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #581e8a; /* amarillo suave */
+  margin-bottom: 12px;
+}
+
+.emergency-input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px;
+
+  border-radius: 14px;
+  border: 2px solid #475569;
+
+  background: #2f3b4a;
+  color: white;
+  font-size: 16px;
+}
+
+.emergency-input::placeholder {
+  color: #cbd5e1;
+}
+
+/* ===== PARENTESCO ===== */
+
+.emergency-subtitle {
+  margin: 16px 0 10px;
+  color: #641875;
+  font-size: 16px;
+}
+
+.relationship-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.relationship-options button {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+
+  background: #374151;
+  color: white;
+  font-weight: 600;
+}
+
+.relationship-options button.active {
+  background: var(--card-yellow);
+  color: #1b1b1b;
+}
+
+/* ===== ACCIONES ===== */
+
+.emergency-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+/* =========================================================
+   EMERGENCY – FORMULARIO
+   ========================================================= */
+
+.emergency-container {
+  padding: 16px;
+  color: white;
+}
+
+.emergency-container h2 {
+  margin-bottom: 18px;
+}
+
+/* Inputs */
+.emergency-input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+  border: none;
+
+  background: #939ba5;
+  color: rgb(27, 24, 24);
+  font-size: 16px;
+}
+
+.emergency-input::placeholder {
+  color: #0c0c0c;
+}
+
+/* Parentesco */
+.emergency-label {
+  margin: 12px 0 8px;
+  font-weight: 600;
+}
+
+.emergency-relations {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.relation {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+
+  background: #b5bcc6;
+  color: rgb(0, 0, 0);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.relation.active {
+  background: #8a3baa; /* amarillo accesible */
+  color: #1e293b;
+}
+
+/* Acciones */
+.emergency-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-save {
+  flex: 1;
+  background: #4ade80;
+  color: #064e3b;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #e5e7eb;
+  color: #0b0c0c;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+}
+/* ===============================
+   NAVEGACIÓN ACTIVA - FIX FINAL
+================================ */
+
+.navigation-active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* TARJETAS */
+.nav-card {
+  background: #b6a1a15b;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* TÍTULOS */
+.nav-card h3,
+.nav-card h4 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* INPUT DESTINO */
+.nav-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #c7b8ff;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* BOTONES DE INPUT */
+.nav-actions,
+.nav-input-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-actions button,
+.nav-input-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* BOTÓN HABLAR */
+.nav-actions button:first-child,
+.nav-input-actions button:first-child {
+  background: #c7b8ff;
+}
+
+/* BOTÓN INICIAR */
+.nav-actions button:last-child,
+.nav-input-actions button:last-child {
+  background: #4ade80;
+}
+
+/* DISTANCIA / TIEMPO */
+.nav-info,
+.nav-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-info div,
+.nav-stat {
+  flex: 1;
+  background: #8f3dc5;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* MAPA */
+.nav-card img {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 8px;
+}
+
+/* PROGRESO */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #707580;
+  border-radius: 999px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* BOTONES FINALES */
+.nav-buttons,
+.navigation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-next {
+  flex: 1;
+  background: #6a4db6;
+  color: rgb(249, 246, 246);
+  border: none;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-stop {
+  flex: 1;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+/* ===== NAVEGACIÓN ===== */
+
+/* ===== NAVEGACIÓN ===== */
+
+.nav-card {
+  background: #8686b44f;
+  color: rgb(0, 0, 0);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 16px;
+}
+
+.nav-destination {
+  margin: 10px 0;
+  opacity: 0.9;
+}
+
+.nav-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+
+.nav-map-card {
+  margin-top: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn-next {
+  flex: 1;
+  background: #aa65d2;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+.btn-stop {
+  flex: 1;
+  background: #ef4444;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.btn-voice {
+  width: 100%;
+  background: #a855f7;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  color: white;
+}
+/* ===============================
+   TRACKING – MISMO ESTILO QUE NAVEGACIÓN
+================================ */
+
+/* CONTENEDOR */
+.tracking-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* TARJETA BASE (MISMA QUE NAVIGATION) */
+.tracking-card {
+  background: linear-gradient(
+    180deg,
+    #f3e8ff,
+    #ede9fe
+  );
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+/* TITULOS */
+.tracking-card h2,
+.tracking-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a245e;
+}
+
+/* TEXTO */
+.tracking-card p {
+  margin: 6px 0 12px;
+  font-size: 15px;
+  color: #3b2a4d;
+}
+
+/* ESTADO */
+.tracking-card.active {
+  outline: 3px solid #22c55e;
+}
+
+.tracking-card:not(.active) {
+  outline: 3px solid #f59e0b;
+}
+
+/* BOTONES (IGUALES A NAV) */
+.btn-start,
+.btn-stop {
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-start {
+  background: #22c55e;
+  color: #062e1c;
+}
+
+.btn-stop {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-start:active,
+.btn-stop:active {
+  transform: scale(0.96);
+}
+
+/* MAPA */
+.tracking-card iframe {
+  width: 100%;
+  height: 240px;
+  border-radius: 18px;
+  border: none;
+}
+
+/* INFO (MISMO BLOQUE QUE NAV INFO) */
+.tracking-info {
+  display: flex;
+  gap: 12px;
+}
+
+.tracking-info div {
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    #e0e7ff,
+    #eef2ff
+  );
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #312e81;
+}
+
+/* HISTORIAL */
+.tracking-history-item {
+  background: linear-gradient(
+    180deg,
+    #48b50d,
+    #7b7693
+  );
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #3b2a4d;
+}/* =========================
+   BOTÓN OBTENER UBICACIÓN
+========================= */
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #9927bc3c, #a855f7);
+  color: #fbfafa;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover */
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.45);
+}
+
+/* Click */
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Accesibilidad foco teclado */
+.btn-primary:focus {
+  outline: 3px solid #a72fac;
+  outline-offset: 3px;
+}
+/* =========================
+   CONTENEDOR DE ACCIONES
+========================= */
+.tracking-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* =========================
+   BOTÓN RECALCULAR
+========================= */
+.btn-recalculate {
+  flex: 1;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+
+  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-recalculate:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.45);
+}
+
+.btn-recalculate:active {
+  transform: scale(0.96);
+}
+
+.btn-recalculate:focus {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+
+/* =========================
+   BOTÓN CANCELAR
+========================= */
+.btn-cancel {
+  flex: 1;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-cancel:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(239, 68, 68, 0.45);
+}
+
+.btn-cancel:active {
+  transform: scale(0.96);
+}
+
+.btn-cancel:focus {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+/* =========================
+   BOTÓN RECALCULAR (FIX)
+========================= */
+.btn-secondary {
+  flex: 1;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #135d2e99, #14863e);
+  color: #e4e4e4;
+
+  box-shadow: 0 6px 14px rgba(33, 147, 75, 0.189);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(16, 159, 69, 0.646);
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary:focus {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+/* =========================
+   idcard (FIX)
+========================= */
+.identification-container {
+  padding: 16px;
+}
+
+.id-card {
+  background: linear-gradient(180deg, #d03bdb8b, #df36e22b);
+  border-radius: 24px;
+  padding: 18px;
+  color: #fff;
+}
+
+.id-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.id-avatar {
+  background: #facc15;
+  color: #000;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.id-main h2 {
+  margin: 0;
+}
+
+.id-status {
+  margin-left: auto;
+  background: #22c55e;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.id-field {
+  margin-top: 14px;
+}
+
+.id-field label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.id-field input,
+.id-field textarea {
+  width: 100%;
+  background: #1e293b;
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  color: #fff;
+}
+
+.id-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #5641e1;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.btn-danger {
+  flex: 1;
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+}
+/* ===============================
+   CONTENEDOR GENERAL
+================================ */
+.bg-app-dark {
+  background: linear-gradient(180deg, #b58cd9 0%, #d8c9eb 100%);
+  padding: 16px;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.openblind-header-clean {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.openblind-header-clean h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ===============================
+   STATS
+================================ */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 16px;
+  border-radius: 16px;
+  color: #fff;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.stat-card strong {
+  font-size: 28px;
+}
+
+.stat-card.blue {
+  background: #9032de6c;
+}
+
+.stat-card.yellow {
+  background: #d99c008d;
+}
+
+/* ===============================
+   FILTROS
+================================ */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-filter {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  background: #f1f1f1;
+  color: #282727;
+}
+
+.btn-filter.active {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   TARJETA RUTA
+================================ */
+.route-card {
+  background: #8e1e9f58;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+/* ===============================
+   HEADER RUTA
+================================ */
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.route-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffd54f;
+}
+
+.btn-star {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #ffd54f;
+}
+
+/* ===============================
+   INFO
+================================ */
+.route-origin {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.route-meta {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+/* ===============================
+   NOTA
+================================ */
+.route-note {
+  background: #2b33407a;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+.route-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.route-actions button {
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* BOTONES INDIVIDUALES */
+.btn-green {
+  background: #18b05a77;
+}
+
+.btn-blue {
+  background: #621a7cb6;
+}
+
+.btn-red {
+  background: #e5383568;
+  grid-column: span 2;
+}

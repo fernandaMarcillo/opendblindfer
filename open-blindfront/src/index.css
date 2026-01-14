@@ -1,0 +1,30 @@
+:root {
+  /* Fondo */
+  --bg-main: #8548a1b2;
+
+  /* Colores pastel accesibles */
+  --card-blue: #8fb3ff;
+  --card-green: #9fe3c2;
+  --card-yellow: #f6e7a5;
+  --card-purple: #c7b8ff;
+  --card-pink: #f2b8d8;
+
+  /* Texto */
+  --text-dark: #1b1b1b;
+  --text-light: #ffffff;
+
+  /* Bordes */
+  --radius-xl: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-light);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+@import "leaflet/dist/leaflet.css";
