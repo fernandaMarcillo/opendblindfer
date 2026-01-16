@@ -5,7 +5,7 @@ export default function Splash() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    setTimeout(() => navigate("/home"), 2000);
+    setTimeout(() => navigate("/"), 2000);
   }, [navigate]);
 
   return (

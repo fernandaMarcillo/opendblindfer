@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0b0d17;
+  background: #1738c834;
 }
 
 /* =========================================================
@@ -20,11 +20,11 @@
   max-height: 100vh;
 
   background: var(--bg-main);
-  border-radius: 36px;
+  border-radius:30px;
 
   box-shadow:
-    0 0 0 10px #0b0b0b9e,
-    0 25px 60px rgba(0, 0, 0, 0.6);
+    0 0 0 10px #5c7bd040,
+    0 25px 60px rgba(18, 126, 198, 0.6);
 
   overflow: hidden;
   display: flex;
@@ -93,7 +93,7 @@
   font-size: 22px;
   background: none;
   border: none;
-  color: white;
+  color: rgb(241, 234, 234);
   cursor: pointer;
   opacity: 0.9;
 }
@@ -113,8 +113,8 @@
 
   background: radial-gradient(
     circle at top,
-    #8b44b5,
-    #b3b5bc 60%
+    #407fba,
+    #ffffff 60%
   );
 }
 
@@ -124,7 +124,7 @@
 
 .home {
   text-align: center;
-  color: white;
+  color: rgb(213, 205, 205);
 }
 
 .home h2 {
@@ -1633,4 +1633,312 @@ a:focus-visible {
 .btn-red {
   background: #e5383568;
   grid-column: span 2;
+}
+/* =========================================================
+   OVERRIDES – DESACTIVAR UI ANTIGUA
+   (SIN TOCAR DISEÑO DE MÓDULOS)
+   ========================================================= */
+
+/* Header superior */
+.app-header {
+  display: none !important;
+}
+
+/* Botón hamburguesa */
+.hamburger {
+  display: none !important;
+}
+
+/* Overlay del menú */
+.menu-overlay {
+  display: none !important;
+}
+
+/* Side menu (menú lateral) */
+.side-menu {
+  display: none !important;
+}
+
+/* Bottom navbar */
+.bottom-nav {
+  display: none !important;
+}
+
+/* El contenido ahora ocupa toda la pantalla */
+.app-main {
+  padding: 16px !important;
+  flex: 1;
+}
+/* =========================================================
+   DASHBOARD – CARRUSEL CON ICONOS
+   ========================================================= */
+
+.dashboard {
+  padding: 8px;
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+
+.dashboard-subtitle {
+  font-size: 14px;
+  color: #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.dashboard-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+}
+
+.dashboard-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.dashboard-card {
+  min-width: 240px;
+  height: 180px;
+
+  scroll-snap-align: center;
+
+  border-radius: 22px;
+  border: none;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-align: center;
+  cursor: pointer;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-card strong {
+  font-size: 16px;
+  color: #3b0764;
+}
+
+.dashboard-card span {
+  font-size: 13px;
+  color: #000000;
+}
+
+.dashboard-card:active {
+  transform: scale(0.96);
+}
+
+/* ICONOS */
+.dashboard-icon {
+  font-size: 36px;
+  color: #000000;
+}
+/* =========================================================
+   DASHBOARD – CARRUSEL CENTRADO Y TARJETAS GRANDES
+   ========================================================= */
+
+.dashboard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dashboard-header {
+  padding: 20px 16px 10px;
+  color: white;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dashboard-header span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Wrapper para centrar */
+.dashboard-carousel-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Carrusel */
+.dashboard-carousel {
+  display: flex;
+  gap: 20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.dashboard-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* TARJETA GRANDE */
+.dashboard-card.big {
+  min-width: calc(100% - 40px);
+  height: 260px;
+
+  scroll-snap-align: center;
+
+  background: #84baeabb;
+  border-radius: 28px;
+  border: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(22, 62, 119, 0.623);
+}
+
+.dashboard-card.big h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #000000;
+}
+
+.dashboard-card.big p {
+  margin: 0;
+  font-size: 14px;
+  color: #000000;
+}
+
+.dashboard-icon {
+  font-size: 42px;
+  color: #7c3aed;
+}
+
+.dashboard-card.big:active {
+  transform: scale(0.99);
+}
+/* =========================================================
+   FIX DEFINITIVO – POSICIÓN BOTONES FLOTANTES
+   ========================================================= */
+
+.fab {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* 🏠 HOME → abajo izquierda */
+.fab-home {
+  bottom: 18px;
+  left: 18px;
+  top: auto;      /* 🔥 importante */
+  right: auto;    /* 🔥 importante */
+
+  background: linear-gradient(135deg, #480eaded, #9333ea);
+}
+
+/* 🌙 / ☀️ TEMA → arriba derecha */
+.fab-theme {
+  top: 18px;
+  right: 18px;
+  bottom: auto;   /* 🔥 ESTO ES LO QUE FALTABA */
+  left: auto;     /* 🔥 */
+
+  background: linear-gradient(135deg, #111827, #374151);
+}
+
+.fab:active {
+  transform: scale(0.92);
+}
+/* =========================================================
+   LOADER GLOBAL – RECARGA DE APP
+   ========================================================= */
+
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+    circle at top,
+    #6da0d5,
+    #3f53b5
+  );
+}
+
+.loader-content {
+  text-align: center;
+  color: #ffffff;
+  animation: fadeIn 0.6s ease;
+}
+
+.loader-logo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+  background: #5717ef;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42px;
+  box-shadow: 0 0 40px rgba(92, 172, 209, 0.6);
+}
+
+.loader-content h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.loader-content p {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

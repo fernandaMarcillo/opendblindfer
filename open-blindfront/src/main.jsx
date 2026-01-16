@@ -8,9 +8,11 @@ import App from "./App";
    FEATURES
 ======================= */
 
-// Splash e Inicio
+// Splash
 import Splash from "./features/splash/Splash";
-import Home from "./features/home/Home";
+
+// 🔥 DASHBOARD (nuevo home)
+import Dashboard from "./features/dashboard/Dashboard";
 
 // Perfil y preferencias
 import UserProfile from "./features/user/UserProfile";
@@ -25,13 +27,13 @@ import Places from "./features/places/PlacesList";
 // Contactos de emergencia
 import EmergencyContacts from "./features/emergency-contacts/EmergencyContacts";
 
-// Navegación (ruta activa)
+// Navegación
 import Navigation from "./features/navigation/NavigationActive";
 
-// Historial de rutas
+// Historial
 import NavigationHistory from "./features/navigation-history/History";
 
-// Credencial
+// Credencial y tracking
 import IdentificationCard from "./features/identification-card/IDCard";
 import Tracking from "./features/tracking/Tracking";
 
@@ -47,6 +49,7 @@ import { VoiceProvider } from "./shared/contexts/VoiceContext";
 
 import "./index.css";
 import "./accessibility.css";
+import "./App.css";
 
 /* =======================
    ROOT
@@ -64,17 +67,14 @@ ReactDOM.createRoot(rootElement).render(
       <VoiceProvider>
         <Routes>
 
-          {/* Redirección inicial */}
-          <Route path="/" element={<Navigate to="/splash" />} />
-
-          {/* Splash */}
+          {/* Splash (opcional) */}
           <Route path="/splash" element={<Splash />} />
 
-          {/* App con layout */}
+          {/* App = contenedor tipo móvil */}
           <Route element={<App />}>
 
-            {/* Inicio */}
-            <Route path="/home" element={<Home />} />
+            {/* 🔥 DASHBOARD como HOME */}
+            <Route path="/" element={<Dashboard />} />
 
             {/* Perfil */}
             <Route path="/user" element={<UserProfile />} />
@@ -108,9 +108,15 @@ ReactDOM.createRoot(rootElement).render(
               path="/identification-card"
               element={<IdentificationCard />}
             />
+
+            {/* Tracking */}
             <Route path="/tracking" element={<Tracking />} />
 
           </Route>
+
+          {/* fallback */}
+          <Route path="*" element={<Navigate to="/" />} />
+
         </Routes>
       </VoiceProvider>
     </BrowserRouter>

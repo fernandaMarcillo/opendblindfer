@@ -1,6 +1,6 @@
 :root {
   /* Fondo */
-  --bg-main: #8548a1b2;
+  --bg-main: #4869a1b2;
 
   /* Colores pastel accesibles */
   --card-blue: #8fb3ff;
@@ -19,12 +19,19 @@
 
 * {
   box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
   margin: 0;
   background: var(--bg-main);
   color: var(--text-light);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+
+  /* mejora visual */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
 @import "leaflet/dist/leaflet.css";
